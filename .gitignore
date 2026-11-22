@@ -1,0 +1,36 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / frontend
+node_modules/
+apps/web/dist/
+*.tsbuildinfo
+
+# Modelos y datos pesados
+*.pt
+*.pth
+*.pkl
+*.h5
+*.onnx
+data/raw/
+data/processed/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+*.log

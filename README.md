@@ -8,10 +8,11 @@ Análisis meteorológico y de precipitación a escala mundial.
 |---|---|---|
 | `apps/api` | Backend FastAPI | Backend |
 | `apps/web` | Frontend React + TypeScript | Frontend |
+| `apps/extension` | Extensión del navegador: aviso ambiental sobre la página que estás investigando | Frontend |
 | `services/data` | Ingesta de meteorología y precipitación | Datos |
 | `services/ml` | Entrenamiento e inferencia | ML |
 | `services/ai` | Integración con Gemini | ML / IA |
-| `packages/contracts` | Contratos compartidos entre API y frontend | Backend y frontend |
+| `packages/contracts` | Contratos compartidos entre API, web y extensión | Backend, frontend y extensión |
 | `db` | Migraciones y datos iniciales de PostgreSQL + PostGIS | Backend y datos |
 | `infra` | Entorno local y CI | Compartido |
 | `docs` | Arquitectura y dominios | Compartido |

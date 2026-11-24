@@ -10,7 +10,7 @@ export default function Layout({ map, cards }: LayoutProps) {
   return (
     <div className="layout">
       <header className="layout__header">
-        <h1>🌦️ AtmosAI</h1>
+        <h1> AtmosAI</h1>
         <p>Análisis meteorológico y de precipitación a escala mundial</p>
       </header>
 

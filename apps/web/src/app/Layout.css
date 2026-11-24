@@ -1,0 +1,57 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #b8f6be;
+  color: #e2e8f0;
+}
+
+.layout__header {
+  padding: 1rem 24px;
+  background: #213c0e;
+  border-bottom: 1px solid #334155;
+  text-align: left
+}
+
+.layout__header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.layout__header p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.layout__main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.layout__map {
+  min-height: 500px;
+  background: #213c0e;
+  border: 1px solid #213c0e;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.layout__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* En celular: todo en una columna */
+@media (max-width: 800px) {
+  .layout__main {
+    grid-template-columns: 1fr;
+  }
+  .layout__map {
+    min-height: 300px;
+  }
+}

@@ -2,13 +2,13 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #b8f6be;
+  background: #94f6ff;
   color: #e2e8f0;
 }
 
 .layout__header {
   padding: 1rem 24px;
-  background: #213c0e;
+  background: #012091;
   border-bottom: 1px solid #334155;
   text-align: left
 }
@@ -34,8 +34,8 @@
 
 .layout__map {
   min-height: 500px;
-  background: #213c0e;
-  border: 1px solid #213c0e;
+  background: #012091;
+  border: 1px solid #012091;
   border-radius: 12px;
   padding: 16px;
 }
@@ -54,4 +54,57 @@
   .layout__map {
     min-height: 300px;
   }
+}
+.btn-info {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2d6cdf;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-info:hover {
+  background: #1b4fb0;
+}
+
+.fondoinfo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.info-detallada {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 480px;
+  width: 90%;
+  border: 1px solid #334155;
+}
+
+.info-detallada ul {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.info-detallada button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2d6cdf;
+  color: white;
+  cursor: pointer;
+}
+.bienvenida {
+  text-align:center;
+  background: #012091;
+  color: #e2e8f0;
 }

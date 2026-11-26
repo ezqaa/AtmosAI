@@ -1,17 +1,26 @@
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "./MapaClima.css";
+import { ciudades } from "../../shared/mockData";
 
-export default function WeatherMap() {
+type Props = {
+  onSelect: (ciudad: string) => void;
+};
+
+export default function WeatherMap({ onSelect }: Props) {
   return (
-    <MapContainer center={[14.63, -90.51]} zoom={3} className="weather-map">
+    <MapContainer center={[20, -30]} zoom={2} className="weather-map">
       <TileLayer
         attribution="&copy; OpenStreetMap"
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Marker position={[14.63, -90.51]}>
-        <Popup>Ciudad de Guatemala: 24°C 🌦️</Popup>
-      </Marker>
+      {ciudades.map((c) => (
+        <Marker
+          key={c.ciudad}
+          position={[c.lat, c.lng]}
+          eventHandlers={{ click: () => onSelect(c.ciudad) }}
+        />
+      ))}
     </MapContainer>
   );
 }

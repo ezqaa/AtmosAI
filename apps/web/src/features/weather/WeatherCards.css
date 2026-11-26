@@ -1,0 +1,14 @@
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.card__big {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin: 4px 0;
+}
+
+.alerta--alto  { border-color: #f87171 !important; background: rgba(239, 68, 68, 0.25) !important; }
+.alerta--medio { border-color: #fbbf24 !important; background: rgba(245, 158, 11, 0.25) !important; }
+.alerta--bajo  { border-color: #4ade80 !important; background: rgba(34, 197, 94, 0.25) !important; }

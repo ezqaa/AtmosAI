@@ -3,22 +3,17 @@ import type { ReactNode } from "react";
 import "./Layout.css";
 
 type LayoutProps = {
-  map: ReactNode;
   cards: ReactNode;
+  chart?: ReactNode;
 };
 
-export default function Layout({ map, cards }: LayoutProps) {
+export default function Layout({ cards, chart }: LayoutProps) {
   return (
-    <div className="layout">
-      <header className="layout__header">
-        <h1> AtmosAI</h1>
-        <p>Análisis meteorológico y de precipitación a escala mundial</p>
-      </header>
-      <main className="layout__main">
-        <section className="layout__map">{map}</section>
-        <aside className="layout__cards">{cards}</aside>
-      </main>
-    </div>
+    <section className="layout" id="datos">
+      <h2 className="layout__title">Datos en tiempo real</h2>
+      <div className="layout__cards">{cards}</div>
+      {chart}
+    </section>
   );
 }
  export function Welcome() {
@@ -27,11 +22,8 @@ export default function Layout({ map, cards }: LayoutProps) {
   return(
     <>
     <div className="bienvenida">
-      Bienvenido {usuario} 
+      Bienvenido {usuario}, ¿En que te puede ayudar hoy AtmosAI? 
     </div>
-    <div className="bienvenida">
-      <p>¿En que te puede ayudar hoy AtmosAI?</p>
-       </div>
     </>
   );
 }

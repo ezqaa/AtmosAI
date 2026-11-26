@@ -1,11 +1,15 @@
-from psycopg import connect
+from psycopg import Connection, connect
 
 from app.core.config import settings
 
 
+def get_connection() -> Connection:
+    return connect(settings.database_url)
+
+
 def database_status() -> dict:
     try:
-        with connect(settings.database_url) as connection:
+        with get_connection() as connection:
             with connection.cursor() as cursor:
                 cursor.execute("SELECT version()")
                 postgres_version = cursor.fetchone()[0].split(",")[0]

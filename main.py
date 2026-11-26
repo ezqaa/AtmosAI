@@ -1,4 +1,5 @@
 from datetime import date
+import time
 
 from services.ai.gemini.client import (
     ask_environmental_assistant,
@@ -11,15 +12,18 @@ from services.ml.inference.predictor import predict_environmental_risk
 
 def _ask_birth_year() -> int:
     current_year = date.today().year
+    min_year = current_year - 120
+
     while True:
-        raw = input("please enter your birth year (e.g., 2012 ): ").strip()
+        raw = input(f"Birth year ({min_year}-{current_year}): ").strip()
         if not raw.isdigit():
-            print("Please enter a valid number.")
+            print("Please enter a valid 4-digit birth year.")
             continue
 
-        value = int(raw)
-        # Convert age (0-120) to birth year if an age was entered
-        birth_year = current_year - value if value <= 120 else value
+        birth_year = int(raw)
+        if birth_year < min_year or birth_year > current_year:
+            print(f"Birth year must be between {min_year} and {current_year}.")
+            continue
 
         try:
             AdviceRequest(
@@ -31,12 +35,12 @@ def _ask_birth_year() -> int:
             )
             return birth_year
         except ValueError as exc:
-            print(f"Invalid input: {exc}. Please try again.")
+            print(f"Invalid birth year: {exc}. Please try again.")
 
 
 def _ask_country() -> str:
     while True:
-        country = input("please enter your country (e.g., Guatemala, Mexico, Japan): ").strip()
+        country = input("Country (e.g., Guatemala, Mexico, Japan): ").strip()
         if country:
             return country
         print("Please enter a country name.")
@@ -47,6 +51,7 @@ def run_session() -> bool:
     birth_year = _ask_birth_year()
 
     print("\nFetching live weather and assessing environmental risks...")
+    t_start = time.perf_counter()
     try:
         country_data = get_country_environmental_data(country)
     except ValueError as exc:
@@ -62,7 +67,15 @@ def run_session() -> bool:
         country=country_data.country,
         regional_context=country_data.regional_context,
     )
+
+    t_gemini_start = time.perf_counter()
     advice = generate_age_adapted_advice(advice_request)
+    t_gemini_end = time.perf_counter()
+
+    t_end = time.perf_counter()
+    print(
+        f"[Timing] inicio={t_end - t_start:.2f}s | gemini={t_gemini_end - t_gemini_start:.2f}s"
+    )
 
     env = country_data.environmental_input
     print("\n" + "=" * 55)
@@ -100,19 +113,24 @@ def run_session() -> bool:
             f"Detected event: {risk.event_type}, Risk level: {risk.risk_level}] "
             f"{question}"
         )
+
+        q_start = time.perf_counter()
         reply = ask_environmental_assistant(
             question=contextual_question,
             country=country_data.country,
             age_group=advice.age_group,
         )
-        print(f"\nAI [{reply.source}]:\n{reply.message}")
+        q_end = time.perf_counter()
+
+        print(f"\n[Timing] pregunta={q_end - q_start:.2f}s")
+        print(f"AI [{reply.source}]:\n{reply.message}")
 
 
 def main() -> None:
     print("=== AtmosAI Environmental Safety Assistant ===")
     while run_session():
         print("\n--- New Session ---")
-    print("have a nice day thanks for use AtmosAI!")
+    print("Goodbye!")
 
 
 if __name__ == "__main__":

@@ -34,3 +34,6 @@ data/processed/
 Thumbs.db
 .idea/
 *.log
+
+# VS Code
+.vscode/

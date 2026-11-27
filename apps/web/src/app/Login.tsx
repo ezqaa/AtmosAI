@@ -42,7 +42,7 @@ export default function Login() {
   return (
     <div className="login">
       <div className="login__card">
-        <h1>🌦️ AtmosAI</h1>
+        <h1>AtmosAI</h1>
         <p className="login__sub">
           {modoRegistro ? "Crea tu cuenta" : "Inicia sesión para continuar"}
         </p>

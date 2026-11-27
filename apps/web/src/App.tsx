@@ -8,6 +8,7 @@ import WeatherMap from "./features/map/MapaClima";
 import WeatherCards from "./features/weather/WeatherCards";
 import "./App.css";
 import RainChart from "./features/precipitation/RainChart";
+import ChatBar from "./features/insights/ChatBar";
 
 export default function App() {
   const [ciudad, setCiudad] = useState<string | null>(null);
@@ -35,6 +36,7 @@ export default function App() {
 <button className="btn-info" onClick={() => signOut(auth)}>
   Cerrar sesión
 </button>
+<ChatBar ciudad={ciudad} />
           </>
         }
       />

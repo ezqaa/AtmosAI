@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
+import { auth } from "./shared/firebase";
 import Layout, { Welcome, Infodetallada } from "./app/Layout";
 import Hero from "./app/Hero";
+import Login from "./app/Login";
 import WeatherMap from "./features/map/MapaClima";
 import WeatherCards from "./features/weather/WeatherCards";
 import "./App.css";
@@ -8,6 +11,18 @@ import RainChart from "./features/precipitation/RainChart";
 
 export default function App() {
   const [ciudad, setCiudad] = useState<string | null>(null);
+  const [usuario, setUsuario] = useState<User | null>(null);
+  const [verificando, setVerificando] = useState(true);
+  useEffect(() => {
+    const cancelar = onAuthStateChanged(auth, (u) => {
+      setUsuario(u);
+      setVerificando(false);
+    });
+    return cancelar;
+  }, []);
+
+  if (verificando) return null;
+  if (!usuario) return <Login />;
 
   return (
     <>
@@ -15,8 +30,11 @@ export default function App() {
         map={<WeatherMap onSelect={setCiudad} />}
         actions={
           <>
-            <Welcome />
-            <Infodetallada />
+            <Welcome nombre={usuario.displayName || usuario.email || "usuario"} />
+<Infodetallada />
+<button className="btn-info" onClick={() => signOut(auth)}>
+  Cerrar sesión
+</button>
           </>
         }
       />

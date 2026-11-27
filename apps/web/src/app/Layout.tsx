@@ -16,14 +16,13 @@ export default function Layout({ cards, chart }: LayoutProps) {
     </section>
   );
 }
- export function Welcome() {
-  const usuario = "usuarioplaceholder";
-
-  return(
+ export function Welcome({ nombre }: { nombre: string }) {
+  return (
     <>
-    <div className="bienvenida">
-      Bienvenido {usuario}, ¿En que te puede ayudar hoy AtmosAI? 
-    </div>
+      <div className="bienvenida">Bienvenido {nombre}</div>
+      <div className="info-inicial">
+        <p>¿En qué te puede ayudar hoy AtmosAI?</p>
+      </div>
     </>
   );
 }

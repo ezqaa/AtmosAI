@@ -12,12 +12,22 @@ from google.genai.errors import APIError
 
 from services.ai.schemas.response_schema import AdviceRequest, AdviceResponse
 
+try:
+    from services.ai.prompts.age_adapted_prompt import (
+        build_emergency_prompt,
+        get_age_group,
+    )
+except ImportError:
+    from ..prompts.age_adapted_prompt import (
+        build_emergency_prompt,
+        get_age_group,
+    )
+
 DEFAULT_MODELS: list[str] = [
     "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
     "gemma-4-31b-it",
 ]
-
 DEFAULT_GROQ_MODEL = "qwen/qwen3.8-27b"
 TOTAL_DEADLINE_SECONDS = 6.0
 
@@ -116,7 +126,6 @@ def _call_gemini_chain(
     ordered_keys = _rotated_keys(api_keys)
     primary_model = models_to_try[0] if models_to_try else DEFAULT_MODELS[0]
 
-    # 1. Prueba el modelo más rápido rotando entre tus keys
     for api_key in ordered_keys:
         if deadline is not None and (deadline - time.monotonic()) <= 1.2:
             return None
@@ -134,7 +143,6 @@ def _call_gemini_chain(
         except Exception:
             continue
 
-    # 2. Si aún queda tiempo, prueba modelos secundarios con la primera key
     if ordered_keys and len(models_to_try) > 1:
         try:
             client = _get_genai_client(ordered_keys[0])
@@ -216,44 +224,7 @@ def _call_groq_fallback(
         return cleaned or None
     except Exception:
         return None
-    
-def _derive_age_group(birth_year: int | None) -> tuple[int | None, str]:
-    if not birth_year:
-        return None, "teen"
-    age = max(0, 2026 - int(birth_year))
-    if age < 13:
-        return age, "child"
-    if age < 18:
-        return age, "teen"
-    if age < 60:
-        return age, "adult"
-    return age, "older_adult"
 
-
-def _build_advice_prompt(request: AdviceRequest, lang: str) -> str:
-    language_instruction = (
-        "Respond strictly in clear, natural Spanish."
-        if lang == "es"
-        else "Respond strictly in clear, natural English."
-    )
-    age, age_group = _derive_age_group(getattr(request, "birth_year", None))
-    age_text = f"{age_group} (age {age})" if age is not None else age_group
-    regional_line = (
-        f"Regional context: {request.regional_context}.\n"
-        if getattr(request, "regional_context", None)
-        else ""
-    )
-    return (
-        "You are an environmental safety and civil-protection advisor.\n"
-        f"{language_instruction}\n"
-        f"Audience age group: {age_text}.\n"
-        f"Country: {request.country}.\n"
-        f"{regional_line}"
-        f"Detected event: {request.event_type} | Risk level: {request.risk_level}.\n"
-        f"Context summary: {request.context_summary}\n\n"
-        "Provide clear, practical, age-appropriate safety guidance in plain language. "
-        "Keep it structured, concise, and easy to read."
-    )
 
 def generate_age_adapted_advice(
     request: AdviceRequest,
@@ -262,7 +233,8 @@ def generate_age_adapted_advice(
     fallback_models: list[str] | None = None,
 ) -> AdviceResponse:
     norm_lang = _normalize_lang(lang)
-    _, age_group = _derive_age_group(getattr(request, "birth_year", None))
+    age = request.age
+    age_group = get_age_group(age)
     cache_key = (
         f"advice:{norm_lang}:{age_group}:{request.country.lower()}:"
         f"{request.event_type}:{request.risk_level}:{request.context_summary}"
@@ -277,7 +249,17 @@ def generate_age_adapted_advice(
 
     deadline = time.monotonic() + TOTAL_DEADLINE_SECONDS
     models_to_try = _build_models_to_try(model, fallback_models)
-    prompt = _build_advice_prompt(request, norm_lang)
+    prompt = build_emergency_prompt(
+        age=age,
+        country=request.country,
+        event_type=request.event_type,
+        risk_level=request.risk_level,
+        context_summary=request.context_summary,
+        regional_context=request.regional_context,
+    )
+    if norm_lang == "es":
+        prompt += "\n\nImportant: Write the entire response in clear, natural Spanish instead of English."
+
     api_keys = _load_api_keys()
 
     gemini_text = _call_gemini_chain(
@@ -309,6 +291,7 @@ def generate_age_adapted_advice(
             message=groq_text,
             source="groq",
         )
+
     if norm_lang == "es":
         fallback_msg = (
             f"Evaluación actual para {request.country}: {request.event_type} "
@@ -323,7 +306,7 @@ def generate_age_adapted_advice(
         )
 
     return AdviceResponse(
-        age_group=request.age_group,
+        age_group=age_group,
         message=fallback_msg,
         source="fallback",
     )

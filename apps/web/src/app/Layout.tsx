@@ -1,6 +1,7 @@
 import { useState} from "react";
 import type { ReactNode } from "react";
 import "./Layout.css";
+import { useTranslation } from "react-i18next";
 
 type LayoutProps = {
   cards: ReactNode;
@@ -8,49 +9,53 @@ type LayoutProps = {
 };
 
 export default function Layout({ cards, chart }: LayoutProps) {
+  const { t } = useTranslation();
+
   return (
     <section className="layout" id="datos">
-      <h2 className="layout__title">Datos en tiempo real</h2>
+      <h2 className="layout__title">{t("datos.titulo")}</h2>
       <div className="layout__cards">{cards}</div>
       {chart}
     </section>
   );
 }
+
  export function Welcome({ nombre }: { nombre: string }) {
+  const { t } = useTranslation();
   return (
     <>
-      <div className="bienvenida">Bienvenido {nombre}</div>
-      <div className="info-inicial">
-        <p>¿En qué te puede ayudar hoy AtmosAI?</p>
-      </div>
+     <div className="bienvenida">{t("welcome.saludo")} {nombre}</div>
+<p>{t("welcome.pregunta")}</p>
     </>
   );
 }
 export function Infodetallada() {
-  const [Abrir, setAbrir] = useState(false);
-  return(
-    <>
-    <button className="btn-info" onClick={()=> setAbrir(true)}>
-      Esto te ofrece AtmosAI
-    </button>
+  const { t } = useTranslation();
+  const [abrir, setAbrir] = useState(false);
 
-    {Abrir &&(
-      <div className="fondoinfo" onClick= {()=> setAbrir(false)}>
-      <div className="info-detallada" onClick={(e)=> e.stopPropagation()}> 
-        <h2> AtmosAI</h2>
-        <p> Platanforma de inteligencia ambiental con IA avanzada</p>
-        <ul>
-          <li>Mostrar datos meteorolicos mundiales en tiempo real</li>
-          <li>Analizar la precipitación y sus patrones</li>
-          <li>Detectar anomalias y prevenir riesgos</li>
-          <li>Enviar y explicar alertas locales</li>
-          <li>Promover educación ambiental</li>
-          <li>Apto para todas las edades</li>
-        </ul>
-      <button onClick={()=> setAbrir(false)}>Cerrar</button>
-      </div>
-      </div>
-    )}
+  return (
+    <>
+      <button className="btn-info" onClick={() => setAbrir(true)}>
+        {t("info.boton")}
+      </button>
+
+      {abrir && (
+        <div className="fondoinfo" onClick={() => setAbrir(false)}>
+          <div className="info-detallada" onClick={(e) => e.stopPropagation()}>
+            <h2>{t("info.titulo")}</h2>
+            <p>{t("info.intro")}</p>
+            <ul>
+              <li>{t("info.i1")}</li>
+              <li>{t("info.i2")}</li>
+              <li>{t("info.i3")}</li>
+              <li>{t("info.i4")}</li>
+              <li>{t("info.i5")}</li>
+              <li>{t("info.i6")}</li>
+            </ul>
+            <button onClick={() => setAbrir(false)}>{t("info.cerrar")}</button>
+          </div>
+        </div>
+      )}
     </>
-  )
+  );
 }

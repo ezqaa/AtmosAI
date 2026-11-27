@@ -9,8 +9,10 @@ import WeatherCards from "./features/weather/WeatherCards";
 import "./App.css";
 import RainChart from "./features/precipitation/RainChart";
 import ChatBar from "./features/insights/ChatBar";
+import { useTranslation } from "react-i18next";
 
 export default function App() {
+  const { t } = useTranslation();
   const [ciudad, setCiudad] = useState<string | null>(null);
   const [usuario, setUsuario] = useState<User | null>(null);
   const [verificando, setVerificando] = useState(true);
@@ -34,7 +36,7 @@ export default function App() {
             <Welcome nombre={usuario.displayName || usuario.email || "usuario"} />
 <Infodetallada />
 <button className="btn-info" onClick={() => signOut(auth)}>
-  Cerrar sesión
+  {t("sesion.cerrar")}
 </button>
 <ChatBar ciudad={ciudad} />
           </>

@@ -90,3 +90,11 @@
     display: none;
   }
 }
+.lang-switch {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  cursor: pointer;
+}

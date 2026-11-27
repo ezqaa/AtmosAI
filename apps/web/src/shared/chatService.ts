@@ -6,7 +6,9 @@ export type Mensaje = {
 
 type Contexto = {
   ciudad: string | null;
+  idioma: string;
 };
+
 
 /**
  * ÚNICO punto de contacto con la IA.
@@ -23,6 +25,11 @@ export async function enviarMensaje(
   // ---- VERSIÓN REAL----
   // const token = await auth.currentUser?.getIdToken();
   // const r = await fetch(`${import.meta.env.VITE_API_URL}/api/chat`, {
+  //body: JSON.stringify({
+  //message: pregunta,
+  //city: contexto.ciudad,
+  //lang: contexto.idioma,
+
   //   method: "POST",
   //   headers: {
   //     "Content-Type": "application/json",

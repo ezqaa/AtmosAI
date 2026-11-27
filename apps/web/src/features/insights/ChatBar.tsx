@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { enviarMensaje, type Mensaje } from "../../shared/chatService";
 import "./ChatBar.css";
 
 type Props = { ciudad: string | null };
 
 export default function ChatBar({ ciudad }: Props) {
+  const { t, i18n } = useTranslation();
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -23,12 +25,15 @@ export default function ChatBar({ ciudad }: Props) {
     setCargando(true);
 
     try {
-      const respuesta = await enviarMensaje(pregunta, { ciudad });
+      const respuesta = await enviarMensaje(pregunta, {
+        ciudad,
+        idioma: i18n.resolvedLanguage ?? "es",
+      });
       setMensajes((m) => [...m, { id: Date.now() + 1, autor: "ia", texto: respuesta }]);
     } catch {
       setMensajes((m) => [
         ...m,
-        { id: Date.now() + 1, autor: "ia", texto: "⚠️ No pude responder. Intenta de nuevo." },
+        { id: Date.now() + 1, autor: "ia", texto: "⚠️ Error" },
       ]);
     } finally {
       setCargando(false);
@@ -44,7 +49,9 @@ export default function ChatBar({ ciudad }: Props) {
               {m.texto}
             </div>
           ))}
-          {cargando && <div className="chat__burbuja chat__burbuja--ia">Escribiendo…</div>}
+          {cargando && (
+            <div className="chat__burbuja chat__burbuja--ia">{t("chat.escribiendo")}</div>
+          )}
           <div ref={finRef} />
         </div>
       )}
@@ -52,13 +59,13 @@ export default function ChatBar({ ciudad }: Props) {
       <div className="chat__barra">
         <input
           type="text"
-          placeholder="Chatea con AtmosAI"
+          placeholder={t("chat.placeholder")}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && enviar()}
         />
         <button onClick={enviar} disabled={cargando || !texto.trim()}>
-          Enviar
+          {t("chat.enviar")}
         </button>
       </div>
     </section>

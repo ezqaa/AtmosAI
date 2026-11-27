@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import "./Hero.css";
+import { useTranslation } from "react-i18next"; 
+import LanguageSwitcher from "./LanguageSwitcher";
 
 type HeroProps = {
   map: ReactNode;
@@ -7,27 +9,27 @@ type HeroProps = {
 };
 
 export default function Hero({ map, actions }: HeroProps) {
+  const { t } = useTranslation();
+
   return (
     <section className="hero">
       <nav className="hero__nav">
         <span className="hero__logo">AtmosAI</span>
         <ul>
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#datos">Datos</a></li>
-          <li><a href="#datos">Alertas</a></li>
+          <li><a href="#inicio">{t("nav.inicio")}</a></li>
+          <li><a href="#datos">{t("nav.datos")}</a></li>
+          <li><a href="#datos">{t("nav.alertas")}</a></li>
         </ul>
-        <a className="hero__contact" href="#datos">Contáctanos</a>
+        <LanguageSwitcher />
+        <a className="hero__contact" href="#datos">{t("nav.contacto")}</a>
       </nav>
 
       <div className="hero__content" id="inicio">
         <div className="hero__text">
           <h1>
-            Liderando la era de la <span>inteligencia ambiental</span> con IA.
+            {t("hero.titulo1")} <span>{t("hero.titulo2")}</span> {t("hero.titulo3")}
           </h1>
-          <p>
-            Monitoreamos datos meteorológicos y de precipitación a escala
-            mundial para detectar anomalías, predecir riesgos y enviar alertas locales.
-          </p>
+          <p>{t("hero.descripcion")}</p>
           <div className="hero__actions">{actions}</div>
         </div>
 

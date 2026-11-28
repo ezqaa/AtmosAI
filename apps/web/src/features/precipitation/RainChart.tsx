@@ -1,23 +1,21 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { lluviaSemanal } from "../../shared/mockData";
-import "./RainChart.css";
 import { useTranslation } from "react-i18next";
+import type { Resumen } from "../../shared/api";
+import "./RainChart.css";
 
-type Props = { ciudad: string | null };
+type Props = { resumen: Resumen | null };
 
-export default function RainChart({ ciudad }: Props) {
-    const { t } = useTranslation();
+export default function RainChart({ resumen }: Props) {
+  const { t } = useTranslation();
 
-  if (!ciudad) return null;
-
-  const datos = lluviaSemanal[ciudad];
+  if (!resumen || resumen.lluvia_semanal.length === 0) return null;
 
   return (
     <div className="rain-chart">
-      <h3>{t("datos.semanal")} {ciudad}</h3>
+      <h3>{t("datos.semanal")} {resumen.ciudad}</h3>
       <div className="rain-chart__box">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={datos}>
+          <BarChart data={resumen.lluvia_semanal}>
             <XAxis dataKey="dia" stroke="#dbeafe" />
             <YAxis stroke="#dbeafe" unit=" mm" />
             <Tooltip />

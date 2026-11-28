@@ -1,4 +1,5 @@
-import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
+import { useEffect } from "react";
+import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./MapaClima.css";
@@ -32,6 +33,28 @@ function ClickEnMapa({ onSelect }: { onSelect: (p: Punto) => void }) {
   return null;
 }
 
+function UbicacionInicial({ onSelect }: { onSelect: (p: Punto) => void }) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!("geolocation" in navigator)) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(2));
+        const lng = Number(pos.coords.longitude.toFixed(2));
+        map.setView([lat, lng], 6);
+        onSelect({ ciudad: `${lat}, ${lng}`, lat, lng });
+      },
+      () => {
+      },
+      { timeout: 10000 }
+    );
+  }, []);
+
+  return null;
+}
+
 export default function WeatherMap({ onSelect, seleccion }: Props) {
   return (
     <MapContainer center={[20, -30]} zoom={2} className="weather-map">
@@ -40,6 +63,7 @@ export default function WeatherMap({ onSelect, seleccion }: Props) {
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <ClickEnMapa onSelect={onSelect} />
+      <UbicacionInicial onSelect={onSelect} />
       {ciudades.map((c) => (
         <Marker
           key={c.ciudad}

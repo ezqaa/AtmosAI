@@ -1,0 +1,20 @@
+-- =============================================================================
+-- PLANTILLA de migración (copiar y renombrar; este archivo NO se ejecuta)
+--
+-- Nombre del archivo:  NNNN_descripcion_corta.sql   (p. ej. 0002_add_air_quality.sql)
+--   * NNNN = 4 dígitos, consecutivo (0001 es la estructura base de atmosai.sql)
+--   * descripcion = minúsculas, números y guion bajo
+--
+-- Reglas:
+--   * NO escribir BEGIN/COMMIT: db/manage.sh migrate ya la ejecuta en una
+--     transacción y registra la versión en meta.schema_migrations.
+--   * Nunca editar una migración ya aplicada: crear una nueva.
+--   * Reflejar el cambio también en db/atmosai.sql para instalaciones nuevas,
+--     o avisar al equipo de BD para hacerlo.
+--   * Preferir cambios compatibles (agregar columnas NULL / con DEFAULT).
+--
+-- Aplicar:  ./db/manage.sh migrate
+-- =============================================================================
+
+-- Ejemplo:
+-- ALTER TABLE weather.observations ADD COLUMN IF NOT EXISTS aqi smallint CHECK (aqi >= 0);

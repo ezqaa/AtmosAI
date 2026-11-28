@@ -1,0 +1,3 @@
+# Evita que los saltos de línea de Windows (CRLF) rompan los scripts y el SQL.
+*.sh  text eol=lf
+*.sql text eol=lf

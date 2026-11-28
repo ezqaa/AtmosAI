@@ -1,11 +1,17 @@
 import json
+import sys
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from app.modules.summary.router import place_summary
+ROOT = Path(__file__).resolve().parents[4]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from services.ai.gemini.client import chat_reply
 
 router = APIRouter(prefix="/api", tags=["ai"])
 
@@ -72,15 +78,8 @@ def chat(body: ChatRequest):
             )
         }
 
-    data = place_summary(place["latitude"], place["longitude"], place["name"])
-    label = place["name"]
-    if place["country"]:
-        label = f"{label}, {place['country']}"
-
-    return {
-        "reply": (
-            f"{label}: {data['temp']} °C, humedad {data['humedad']} %, "
-            f"lluvia en 24 h {data['lluvia']} mm. {data['alerta']['texto']} "
-            f"Preguntaste: {body.message}"
-        )
-    }
+    return chat_reply(
+        message=body.message,
+        country=place["name"],
+        lang=body.lang,
+    )

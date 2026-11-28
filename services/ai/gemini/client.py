@@ -410,3 +410,17 @@ def ask_environmental_assistant(
         message=fallback_msg,
         source="fallback",
     )
+
+def chat_reply(
+    message: str,
+    country: str | None = None,
+    age_group: str = "teen",
+    lang: str = "es",
+) -> dict[str, str]:
+    response = ask_environmental_assistant(
+        question=message,
+        country=country,
+        age_group=age_group,
+        lang=lang,
+    )
+    return {"reply": response.message}
